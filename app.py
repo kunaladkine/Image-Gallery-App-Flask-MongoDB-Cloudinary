@@ -20,7 +20,8 @@ images=db["gallery"]
 cloudinary.config(
   cloud_name=os.getenv("CLOUD_NAME"),
   api_key=os.getenv("CLOUD_API_KEY"),
-  api_secret=os.getenv("CLOUD_API_SECRET")
+  api_secret=os.getenv("CLOUD_API_SECRET"),
+  secure=True
   )
 
 
@@ -30,26 +31,34 @@ def index():
   return render_template("index.html")
 
 #Image Upload Route
-@app.route("/upload", methods=["GET", "POST"])
+@app.route("/upload", methods=["GET","POST"])
 def upload():
     if request.method == "POST":
-        file = request.files.get("image")
-        name = request.form.get("name")
-        description = request.form.get("description")
 
-        if file:
-            result = cloudinary.uploader.upload(file)
-            image_url = result["secure_url"]
+        if "image" not in request.files:
+            return "Error: No image field in form"
 
-            images.insert_one({
-                "name": name,
-                "description": description,
-                "url": image_url
-            })
+        file = request.files["image"]
+        if file.filename == "":
+            return "Error: No file selected"
+
+        # Cloud Upload
+        upload_result = cloudinary.uploader.upload(file)
+        image_url = upload_result.get("secure_url", None)
+
+        if not image_url:
+            return "Cloudinary upload failed"
+
+        images.insert_one({
+            "name": request.form.get("name"),
+            "description": request.form.get("description"),
+            "url": image_url
+        })
 
         return redirect(url_for("gallery"))
 
     return render_template("upload.html")
+
 
 
 #Gallery Page
