@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-center fw-bold">Upload New Image</h2>
+
+<form method="POST" enctype="multipart/form-data" class="mx-auto mt-4 p-4 border rounded shadow" style="max-width:600px;">
+  
+  <label class="form-label fw-semibold">Image Name:</label>
+  <input type="text" name="name" class="form-control" required>
+
+  <label class="form-label fw-semibold mt-3">Description:</label>
+  <textarea name="description" class="form-control" required></textarea>
+
+  <label class="form-label fw-semibold mt-3">Select Image:</label>
+  <input type="file" name="image" class="form-control" required>
+
+  <button class="btn btn-primary w-100 mt-4">Upload</button>
+</form>
+
+{% endblock %}

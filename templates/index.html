@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero rounded shadow-lg">
+  <h1 class="fw-bold">Welcome to Image Gallery</h1>
+  <p class="lead mt-3">Upload, store & manage your images with ease.</p>
+  <a href="/upload" class="btn btn-light mt-3 px-4 py-2 fw-semibold">Upload Image</a>
+</div>
+
+<section class="mt-5 text-center">
+  <h2 class="fw-bold mb-4">What you can do?</h2>
+  <div class="row g-4">
+    
+    <div class="col-md-4">
+      <div class="p-4 shadow rounded bg-white">
+        <h4>📤 Upload</h4>
+        <p>Upload images with name & description.</p>
+        <a href="/upload" class="btn btn-primary">Start Uploading</a>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="p-4 shadow rounded bg-white">
+        <h4>🖼 Gallery</h4>
+        <p>View your collection beautifully organized.</p>
+        <a href="/gallery" class="btn btn-dark">View Gallery</a>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="p-4 shadow rounded bg-white">
+        <h4>✏️ Edit</h4>
+        <p>Update or replace images anytime.</p>
+        <a href="/gallery" class="btn btn-secondary">Manage Images</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

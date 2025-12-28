@@ -1,0 +1,5 @@
+Flask
+pymongo
+cloudinary
+python-dotenv
+gunicorn

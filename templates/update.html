@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-center fw-bold">Update Image</h2>
+
+<div class="text-center mb-4">
+  <img src="{{ img.url }}" class="img-fluid rounded shadow" style="max-width: 350px;">
+</div>
+
+<form method="POST" enctype="multipart/form-data" class="mx-auto p-4 border rounded shadow" style="max-width:600px;">
+
+  <label class="form-label">Name</label>
+  <input type="text" name="name" value="{{ img.name }}" class="form-control" required>
+
+  <label class="form-label mt-3">Description</label>
+  <textarea name="description" class="form-control" required>{{ img.description }}</textarea>
+
+  <label class="form-label mt-3">Replace Image (Optional)</label>
+  <input type="file" name="image" class="form-control">
+
+  <button class="btn btn-success w-100 mt-4">Update</button>
+</form>
+
+{% endblock %}
