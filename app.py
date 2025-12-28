@@ -64,8 +64,12 @@ def upload():
 #Gallery Page
 @app.route("/gallery")
 def gallery():
-  data=list(images.find())
-  return render_template("gallery.html",images=data)
+    try:
+        data = list(images.find())
+        return render_template("gallery.html", images=data)
+    except Exception as e:
+        return f"Error in gallery: {e}"
+
 
 #Delte Images
 @app.route("/delete/<id>")
